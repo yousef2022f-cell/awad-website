@@ -1,0 +1,409 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>AWAD | Luxury Streetwear</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Montserrat:wght@300;500;700&display=swap" rel="stylesheet">
+
+<style>
+*{margin:0;padding:0;box-sizing:border-box}
+body{
+  font-family:'Montserrat',sans-serif;
+  background:#000;color:#fff;
+  scroll-behavior:smooth;
+  overflow-x:hidden;
+}
+
+/* ===== GLOBAL ANIMATED BACKGROUND ===== */
+.animated-bg{
+  position:fixed;inset:0;
+  z-index:-3;
+  background:linear-gradient(-45deg,#000,#0a0a0a,#111,#050505);
+  background-size:400% 400%;
+  animation:bgMove 20s ease infinite;
+}
+@keyframes bgMove{
+  0%{background-position:0% 50%}
+  50%{background-position:100% 50%}
+  100%{background-position:0% 50%}
+}
+
+/* ===== FOG / GRAIN ===== */
+.fog{
+  position:fixed;inset:0;
+  pointer-events:none;
+  background:url("https://www.transparenttextures.com/patterns/asfalt-light.png");
+  opacity:0.05;
+  animation:fogMove 60s linear infinite;
+  z-index:-2;
+}
+@keyframes fogMove{
+  to{background-position:1000px 1000px}
+}
+
+/* ===== LOADER ===== */
+#loader{
+  position:fixed;inset:0;
+  background:#000;
+  display:flex;align-items:center;justify-content:center;
+  z-index:9999;
+  animation:loaderOut 2s ease 2s forwards;
+}
+#loader h1{
+  font-family:'Playfair Display';
+  font-size:80px;
+  letter-spacing:30px;
+  animation:fadeIn 2s ease;
+}
+@keyframes fadeIn{
+  from{opacity:0;letter-spacing:60px}
+  to{opacity:1;letter-spacing:30px}
+}
+@keyframes loaderOut{
+  to{opacity:0;visibility:hidden}
+}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;width:100%;
+  display:flex;justify-content:space-between;
+  padding:18px 8%;
+  background:rgba(0,0,0,0.75);
+  backdrop-filter:blur(10px);
+  z-index:1000;
+}
+.logo{
+  font-family:'Playfair Display';
+  letter-spacing:6px;font-size:26px;
+}
+nav span{cursor:pointer}
+
+/* ===== HERO ===== */
+.hero{
+  height:100vh;
+  background:url("https://images.unsplash.com/photo-1520975922203-bff7dcb4c0e1?auto=format&fit=crop&w=1600&q=80")
+  center/cover no-repeat;
+  animation:heroMove 18s ease-in-out infinite alternate;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;position:relative;
+}
+.hero::after{
+  content:"";position:absolute;inset:0;
+  background:rgba(0,0,0,.65);
+}
+@keyframes heroMove{
+  from{background-position:center;transform:scale(1)}
+  to{background-position:top;transform:scale(1.08)}
+}
+.hero-content{position:relative;z-index:2}
+.hero h1{
+  font-family:'Playfair Display';
+  font-size:clamp(50px,9vw,100px);
+  letter-spacing:16px;
+  animation:heroReveal 1.6s ease forwards;
+}
+.hero p{
+  margin-top:15px;letter-spacing:5px;color:#ccc;
+  opacity:0;animation:fadeUp .8s ease 1.2s forwards;
+}
+@keyframes heroReveal{
+  from{opacity:0;transform:scale(1.2)}
+  to{opacity:1;transform:scale(1)}
+}
+@keyframes fadeUp{
+  from{opacity:0;transform:translateY(30px)}
+  to{opacity:1;transform:translateY(0)}
+}
+
+/* ===== MAGIC TEXT ===== */
+.magic-text-container{
+  margin-top:50px;
+  text-align:center;
+  overflow:hidden;
+}
+.magic-text{
+  font-family:'Playfair Display', serif;
+  font-size:100px;
+  font-weight:bold;
+  color:transparent;
+  background: linear-gradient(90deg, #fff,#aaa,#fff,#ccc,#fff);
+  background-size:500% 100%;
+  animation: magicGlow 3s ease infinite;
+  -webkit-background-clip: text;
+  background-clip: text;
+  filter: drop-shadow(0px 0px 10px rgba(255,255,255,0.4));
+  letter-spacing:8px;
+}
+@keyframes magicGlow{
+  0%{background-position:0% 50%; filter:drop-shadow(0 0 12px rgba(255,255,255,0.5))}
+  50%{background-position:100% 50%; filter:drop-shadow(0 0 20px rgba(255,255,255,0.8))}
+  100%{background-position:0% 50%;}
+}
+
+/* ===== SECTIONS ===== */
+section{padding:120px 8%}
+h2{text-align:center;letter-spacing:5px;margin-bottom:60px}
+
+/* ===== SCROLL REVEAL ===== */
+.reveal{
+  opacity:0;transform:translateY(60px);
+  transition:1s ease;
+}
+.reveal.active{
+  opacity:1;transform:translateY(0);
+}
+
+/* ===== PRODUCTS ===== */
+.grid{
+  display:grid;
+  grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+  gap:35px;
+}
+.card{
+  background:#111;border-radius:16px;
+  overflow:hidden;transition:.4s;
+  position:relative;
+}
+.card:hover{transform:translateY(-10px)}
+.card img{width:100%;height:320px;object-fit:cover}
+.card::after{
+  content:"VIEW";
+  position:absolute;inset:0;
+  background:rgba(0,0,0,.6);
+  display:flex;align-items:center;justify-content:center;
+  letter-spacing:4px;font-weight:bold;
+  opacity:0;transition:.4s;
+}
+.card:hover::after{opacity:1}
+.card .info{padding:20px;text-align:center}
+.price{color:#aaa;margin:10px 0}
+
+/* ===== MODAL ===== */
+.modal{
+  position:fixed;inset:0;
+  background:rgba(0,0,0,.8);
+  display:none;align-items:center;justify-content:center;
+  z-index:3000;
+}
+.modal-content{
+  background:#111;
+  width:90%;max-width:400px;
+  padding:25px;border-radius:16px;
+}
+.sizes span{
+  display:inline-block;
+  border:1px solid #555;
+  padding:8px 12px;margin:5px;
+  cursor:pointer;
+}
+.sizes span.active{background:#fff;color:#000}
+
+/* ===== CART ===== */
+.cart{
+  position:fixed;right:-400px;top:0;
+  width:360px;height:100%;
+  background:#111;padding:25px;
+  transition:.5s;z-index:2000;
+}
+.cart.open{right:0}
+.cart-close{
+  position:absolute;top:15px;left:15px;
+  font-size:22px;cursor:pointer;
+}
+.cart-item{
+  display:flex;justify-content:space-between;
+  margin:15px 0;border-bottom:1px solid #333;
+  padding-bottom:8px;
+}
+.total{margin-top:20px;font-weight:bold}
+
+/* ===== MARQUEE ===== */
+.marquee{
+  white-space:nowrap;overflow:hidden;
+  border-top:1px solid #222;
+  border-bottom:1px solid #222;
+}
+.marquee span{
+  display:inline-block;
+  padding-left:100%;
+  animation:marq 15s linear infinite;
+}
+@keyframes marq{
+  to{transform:translateX(-100%)}
+}
+
+/* ===== FOOTER ===== */
+footer{
+  padding:60px 8%;
+  background:#050505;text-align:center;
+  color:#777;
+}
+
+/* MOBILE */
+@media(max-width:600px){
+  .cart{width:100%}
+}
+</style>
+</head>
+<body>
+
+<div class="animated-bg"></div>
+<div class="fog"></div>
+<div id="loader"><h1>AWAD</h1></div>
+
+<nav>
+  <div class="logo">AWAD</div>
+  <span onclick="toggleCart()">🛒 <b id="count">0</b></span>
+</nav>
+
+<div class="hero">
+  <div class="hero-content">
+    <h1>AWAD</h1>
+    <p>WEAR THE ATTITUDE</p>
+  </div>
+</div>
+
+<!-- Magic Motion Text -->
+<div class="magic-text-container">
+  <span class="magic-text">Offers Today</span>
+</div>
+
+<div class="marquee">
+  <span>BRAND • STREETWEAR • LUXURY • ATTITUDE • AWAD • </span>
+</div>
+
+<section class="reveal">
+  <h2>NEW DROP</h2>
+  <div class="grid">
+
+    <div class="card" onclick="openModal('Classic Hoodie',40)">
+      <img src="https://images.unsplash.com/photo-1516826957135-700dedea698c?auto=format&fit=crop&w=800&q=80"
+      onerror="this.src='https://via.placeholder.com/800x1000/111/fff?text=AWAD'">
+      <div class="info">
+        <h3>Classic Hoodie</h3>
+        <div class="price">$40</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('Modern Tee',25)">
+      <img src="https://images.unsplash.com/photo-1503341504253-dff4815485f1?auto=format&fit=crop&w=800&q=80"
+      onerror="this.src='https://via.placeholder.com/800x1000/111/fff?text=AWAD'">
+      <div class="info">
+        <h3>Modern Tee</h3>
+        <div class="price">$25</div>
+      </div>
+    </div>
+
+    <div class="card" onclick="openModal('Urban Jacket',70)">
+      <img src="data:image/jpeg;base64,/9j/4AAQSkZJRgABAQAAAQABAAD/2wCEAAkGBxMSEhUSExIWFhUVFRgVFhcYFRcVFRcVFRUXFxcVFRUYHSggGBolGxUVITEhJSkrLi4uFx8zODMtNygtLisBCgoKDg0OGBAQGi0dHSYrLS0tLS0tLS0tLS0tLS0tLS0rLS0tLSstLS0tLSstLS0tLS0rLS0tNy0tLSstKy0rK//AABEIAOEA4QMBIgACEQEDEQH/xAAbAAACAgMBAAAAAAAAAAAAAAAFBgMEAAIHAf/EAEIQAAEDAgMFBQUGBQEIAwAAAAEAAhEDBAUSIQYxQVFhInGBkaETFDKxwSNCctHh8DNSYrLxkgcVJFNzgoPCNEOi/8QAGAEAAwEBAAAAAAAAAAAAAAAAAAECAwT/xAAhEQEBAAIDAQEAAgMAAAAAAAAAAQIREiExQQMTIjJRYf/aAAwDAQACEQMRAD8ApYTi5uKZedAdy2xyrFufFVtj7X7AeC22vOWjA5LL62njmlRqg9nLgOZhXqjVcwMM9pJ3gStGdeYq7JTDB3K3s9aiBI5fND8bqh9UAbkw4PTgDw+aCODqIZb6aaITsyzVx6oheVD7BVdmXaHvWTa/BvED2Cud7Qnen/EHdlJHurbi4yPJDGgvdG+G8BpzhXizyNOz7Yp+Cq7UHseCE3W0gpkMpNgExLjmgacPE+DeqH41tI5w3gSJdAEgDcwHmTvPh3lnZy6gRSpyT3pjwEtBS9aGpUGdwEeWny+qaMHtaNQA06gLuLcwzA9Rv8VVqZDRZVOSuvqIbasLVtVqEmFhfXRjOivtM9peJjfxWlrXY0dkT3BeY7Z5qgBPFGbPBG5Bqr3qI47tD33NZ2gho80awSgQJcZKqPwc8CpqNGpT46JW7OTQjeM7JSKykPeNRxTsXktM8ko12/bIxGfZqt8uULHvVShU00UhBUntrXqO4IhZsJaJVCi4zBRS2lMR5WaAEmYmPtU5V6W8zwShioHtUsfVZT+ryViz2axWz0aNm6WWiO5Cds3aQmHC2xTaOiVttASR3o+lClXpqvYM1c7wViqwgLSmIYTzJWkZ5K9sM1byTlhrN3glLBGS8nqnXD2bvBFKDeICKHgqGzZ7J71axqsBRjog2H1yynIWcbZXww4lqyAdSY6apcvGMs6L5cH1qhMkT2WgCGx3zr1Rqo4uoyUJq7Oi8ezK+BBz8T2YBPqPNG9Fog1Lhz3aCTw8RHyJWlRjp7QMcuZXWbfZS1ogQ3MRvJ4qHEcGoP0DYPRL+SKn42uXV67yNTA4ADd5a/JVKVZzXBzS4EGQQYIKato8NbS0Gvqlis87gI8vyWku2WWNxrp+yuMOr0Q93xtJa4xEkRr4ghE2GXJL2BpPAqPJOVxAA6iZMeIHgnGnvWeU7aY5dAWNuioD1RehiADQJQTHSC8Kzh9vICeuhbqijbklT0HkquKUbgp6AhTT7WyND3JQvm/apqrV4B7kpVX5qqeIyG7FmmqtuqclSbWDGy4oTdbUsYYU7340112YqbTKI0yYSrhm09N5g70zW1QuA5Jd/RqfHlxuKTL532ydLlmh7klXQmuVUTktrFZ9kOaxLkOJltXgMb3JV2nqS8BGaziA0DkEs7RPior0zl0F3LNFRvTlZHRFGOlUrm1fXfkYFeKM/XmzzOKbrJ40XmC7HvDRmMJjstn6dEb9UUoCY037MKOypj2IV7aFgiAo6dMNohZ2tsYy6fFBDNg7suq1aROsEj8JLZ+XqiN3/ASKL+pQqkUg3O5hGaS45XdrKADA+ETMnhpuT1uJt1ZXYKlSi37wMb9UHuMVouMZ2NHfLvIapD2YvK9xUeyRIY55IAZuHHKBJmIS5Xua0kPqVMwOsvdv8SpmHeml/TU3p0PErKhcaB+Y7pBM+RSRf4U9tY0QMzpgRx0nwTJsU7Ox5qOJLCACSSXBw0BM6xB81fubVj6ucg603MEGD0jkly43SrjM5K82at/Z0xTzNcWfFlmJPa0kCRqNRoUbaEqXlc0rq2ph5cRmDp1OR+XK0niBGh6JppuVezdZZSTKyF7FB9qO9Habm02ZigGKOiqD1VDaHEnZcoTstOWTexS42tY10aI1hmItrCQuaWNiXGSnXZ1opadEXGFP0tGrkaFLjNKhKOVsSYZE6oK50vKQ+gm0OKOJyhB7azc/VE8VodtTWbso3K8ep0jO23tHh+GkPaeq6XYOhgCR8NqFzwI4p0ghoU5Lw6i5VEtPcki6ZFYpq9uQD3JZq1Q6qVE3tpbLGudy8UkLEyNV5TDXNHKEo7UAGom24oOzieiTNqQRVVT1nfAoVMshWcEx1lBxLlSCG3FHtK2dPNbb4nSm0lX7K+uapl2g5JQwy0GhTthtyBoinEmMdlrZ8UIbdl4DRzRPaJ0tHchuA28kKV9iN2IoQkOsxmcPc7LDw2TqO0Y16ASZ6Lo+IBjWg1Gl1MGXgHL2fxDd3pG2xsaLmtqW7XBhJMSXNkgaS4kzHX01Txicrob2asBZCtWeHPmnlljSQATqTyGg81Rdh9G+e59NrmxvzZQZ6QfQqDB8RfVtmU3gFjczTnLspyZYcWs1eQHAR4qu6swkspuYTOvs6JaGj8ZOY+Ky1dunHVx68MFthYotDGiBMnmTzKixetlaMpgjiN46haU6zw0Bzpj7x5dUBxrEw5rmtMgDU9ToB6+iiS2nllJiEYNVLrmm9zpJe0kk8zvJK6raMXILdup3bjv03Ap72R2iZkFKs+HDsscdxEaAngRu16LoznXTl/O99pMZZ9qAg+MUNyOYm3NVDgQRzBBHohuNNOimVplPaoWYgI/TsKnss4I1bICG2TGkao2b8illHAQFTIs4e1xeSZ009UTpDtLaxtdHHioKDu2QlarGKeIN7aloWsjetMRb2l7SrOARj4M/RDDrTK4EHimskwAUn2Fy7MNU4UnlzRolkeN6aOpS0pTLMtU96b6gOUxySflPtTPNTL2vXTfMViu+7rEuUXwp1rtBMrn2038VPzHSEhbTyKquesvgE4qB7dVJUWrtFbMYsBoEcsB2ggmGtkI/h9MkpCRYxoSGhWsFtgGgqHF6B7Pd9Ev1NpQXspBxZTzgOIOV7mz2jMS0RyhTJtpbr09XNw6gwVA+GEEvAcQ4t1AAjUmdw0Gu88OaX2KMqOdLXOzHXM8nyAgeirbR457V2Sk4ilOjcznDkCS4ku04lDbR8knqA0ngTxPgFrJpjbtlteEBzJIh2dm/Rw3nnBAGkc92qLM2tY0lzaLWvdvgfXigd4Nc7Qcs6E6Sh9RsOIPNTcZfTxzuPg/cYrUuT2n5G8hyQ69rN0ps0YNZ4uPMqBgB+FaVavBvDjxP6ImMh3K1jjwiApmvgKuH5u9WLZsn1KpC/b4tUY0MpUqTOOcUmmoe+o4Zo7iPFSvv64GZz5J+7pqOe7RUKNfM4uO4bgtrq5JMN3n07gmF20xQCTUkCRGgnqYAGm5NFpTkcwRI4pHbQjUwXHi46DzTTsfcOOam6OzDmxuynQgdJjzU5TpWN7F30srSgds453JnvGSwpatW9tyz30012hvX9tT0KIKpX4IfKsWt6AFU8Tl6LWdlBGiZqWjQgOD3YemNlQQpp4oKxIYUlCqfaHvTtiFSKZhI9My896mNLel73orFDlWI1FcqfLKsCk3amoDUTNZ6JT2hZNQol7Lj/UDqKtWVpzVBWWjGwVwWqYATdgjxm1SbhKbMK3pU5V/a65ApFsfGCzTSAWmTPcuadlpniTxMnzKYtr8QzViwHRlPL/3az+Xgk0SSrxmojPLdZdsaDLfH9ByRbCg2NS0AyS4jMQI0IB0cYBAG4TJmQEJyK3ZRkgbwT/8AqPoI8E0r2I24q0y+nlLQS0Elzn6cyecjkBwEJbu2QRPIemn0RcUw1kOf2cxcWgkBxIaBMaQMu7qV4zK4SQcu74dPU6oATPZ5E/Ifr8loGq7dWo1cw6DeOQ6dFWa3XVAeU6WquU4AULVIS2NT6j8kyQXDuIXlN09/QSvW0wTMGOSmgHQadCPqg0LqQ4ko/sRXDbpjNYqBzOYmMwPm0eaBEluhGqvYDckXFEg6iqzsxv7QB17pSvh43Vjqt9QDWFKNqPtHJoxWuXMJCVLB3bcueS6dls3GmK0whlKiY3IpitSFRtroAblph4w/X/IW2eYQ7UJskBK+C3IJmEZr1CUWdljel26qj2ZSdRILz3pjfPsylamCHFTJ605dRfyhYqPtjzWJaq9w72z2x8SVsWM1ChDMQqsME6LZ10XGeKu4Msf060kr0UOrN1V19UlGsA2UfcAVKktYdw+87r0CJ/0rYEYYEy2VYMBe4gBok+CasM2KpuGVrd3GUv7dYMLag5odDnkNaCNCQ4Ezy0TnaLdObXtw4uLzvJJPjqVlBkgEkCQIGp3idYBhV7ynGh0cdYmf8LKNOWgyZ3b+A058gtEJalL+r0/Va0aGsl0Nbq4xrB4d5/XgtKduXkhokgTA10717bXZZ8JOuu4ICWsHOIcfhO4/C2OH6Ba1a5nLDdOIOhHgpaT5aSXxA5COIhwPSYhUnzMx+SAsWp1IW9NoeHZyd+h4iOSqNflKlbUiUBO3CySIc2CQJOkAneR06LzF8O9g5rRUD87ZBAjiRBEmNy2ZcKwy7nQgEcjqPIoJWs7YATILvQeC9qTzUznUzJIO/dmIbA5AdFpXLY0mOUz5E6oCs4AiDr8wq5aWkOae00gg9QZBU1V3JSYXae2qtp8CZd+Ean8vFBuh2dxnoguEEtBjlImEEtY9o7vRR+jSgVFsudqsdN5fG2KPB0Cp0LcxuUFxLXHWVuy8IG5VIjO7o/s/RLTqEaqPlwAS3gN/mMJm9nOoSox8XLho9nHRKGXtOTTdCaZ1ShTJzFTGlnleZFi88ViZbb1MGqjWoIChp2WV2+VZxPa8VGw1sHqFQscW7TS47iCdORWmW9dI/KY8uzTh+zD3ZXmmS2QTJiR3LodnQOQAABR2F/TdTBEEEaKa1v2g6xHVRR9MeEW3sqZJdJOpPDuXEv8AaviHt7tzCSWUwAIJHbOp0G8wQPBdSxvFIpFwIDWtLjHICSuBYlePe5z3PPbcXEDm4zHMq8UUIrW7h3dVEyoGiCyfGf35qSt1lVXgckyXaNcNnKYkctOnFQZ+AE9T+SjoNJDoGjdSeUmNfFStkFAQOcZnirNOsDAOmnhvjw3KKqFGdw8fn+qAuXNHiOPDp9VCom1SFK2sDvTDYOXtN+q1I5L2lvCA89pr4rxtU/ReRv7ytCgNmvg9DvTZsXawH1jx7De4auPnA8ClRjCTA3nQd50C65geCAUmtjQNA/VTTihdEZClmmSC6F0K8wtjGElc/vqoa50KdL2GGXPMq3TsJG9DqVQ5iVf95cBpyTTVzCbXK7enO0qNDdUqbPMdUPVNf+7HpWbVjlpTxB/YMFLdpvJTde4Y72ZCVKdPKXAlTpW2aLFHAWJKa7Y7Ne7kVaRz29TVjxqBPApdpNK6WbhtpXqWVwM1rUMtn7gdxHQHf580l7WYE+yqwO1SfrTfwI5TzWzmdA2NvGeyaCRIGqLYtVaaZy7+EJAwLDnObmDiJ5FHabXjQ5oUNFDGcaItCxzoc92WTO5up/8AVI9Yu5d0a+o4pj2trgOZTaAXNBc4nc3NAHeYHqlarRG8kk8yY9N6ueIvqKpPGR3qB5VptrIkE9J19FDVtnDhPd+SAN4FbA2lwfvPLWt/8cPHmY8kG/fr+ieMDwvLRa0tPOeZO8pc2ofSbULWDUaP5F3HT97koYVUeCoshcQAJJMAeS8p0idToOf5KR4AnvHy/RMkBaQSDvGi8lbwTwWpYUBjXwpmVVDkK1hAWHFeNaog4r2UBew8Zq1IDd7RvjBBPouvWuMBoAXK9mKZNwyBMZiegykT5kea6RbWoI1Cm3SsZsM2ox9zhlalRjZaUxYzbtmAhb7HK2ZRvo5j2EWdKXEI43C8wQe2dD002NTQIBh2TwxlJuu9M0tSdSuHAaFbHEH/AMyaRPafFW0qZGkrnNKuXuLjxUm0V2579Sq9gNCi+CepJWLzKV4pX26D/tHsM1NlYDVhynuP6wlzZq+p3VM4dcnf/Aed7HcB3f45LoGMta+hUpvEZmmJjfwXHmYdW9q12Q945jitLKynhztMJqUJYdC0wfzHQ71cYXjeiWG3/vNAe07NdnZP9bRucP3zXtSi5vxNI7ws60jlm1lQi6qDnDyeMZGgD0QhjABJ1J1P0Tbt7hsPbXG54FN3QtktPiJ/09UpPerib6kNU/QLYN5wT6DuCrGpyWzakA/uUyEcLxqrbn7J/ZnVpA9mT+Hn1EFZjlWlXqe2Ywse4TUYYLM/8zHTMHiCAhwdl7TtXcByW1oM7pdoBw3a/VIMq2LzqTHIAqOjRyuhx+LQTz4fl4q/VrDLm1gAx1/z9VVsLR9aoQ0Bxgkzu7hO7gAgIbh+XQeKqueURqYRWL4I3kDTUS7cJ4qR2z1YaBpJmIGvjKAEZl6AiF3hVSkQHsInn+irvtXAxGvIan0QEELYBbVGxEryEA07C2TjUdWkBjAWHmXOggRy0me5dCpVmwkXYB8isz8Dv7gfp5pzpUFnl60x8LeNVIqAgHeqNYuqCACnF+HNdvW9KwYOCNmQLTC3l+4prs8MeB8KP29FjTMIiyszkEbLRTrNjSIUYpIxiVEOMgKoaBCWz0R8ebD1mG1AAVbxuze5+jVDa2TsplpVexM6qP3sclii9yd/KVieofJ0zFcKtKQ+1r1XHg01MxJ6BLNvhPtH5qhdRo69p2hA4dlQXuNvY8hjGMP80ZneZQq6vXVDL3l3efoq2zmLoWBm2oj4nVWf8ymc+X8TB2m+R70bt3Na/wBoyp71Rd9yWl7Oo3Zh6rkdtXFJwqNmRyMaJhsbm3c9tRtWpT1+0awgP3HVhdodYMFTVHTaO7w2pTcytTLMw1Ba5ju8abxzXHMYwZjXE29QvZwDwGvA6xo707l1Msrvpl1J7L2iN8Nisz/qUjqD1EpTvadNxyhuXoluw8ZL6566kR+4WhzBdCs9ngN+V7TwMFTVNi6LtQXs6Agt8nAn1T5QrjXNm0ydSr0FtPc0A6Az2gT+hTHiGyeQw2uwnhmaWx4tn5KhZttMr/bDM6OwW5hGhBEg5S7dqdPVUnQLfVgRAMieZOmvPuCkw98bjE/4E9JPoq+INIgOmTqZEcOAHDVeC4GTLGugB05/vnvQDLZ3wB7MlrdA49d5A5nQAcEbtL5jQajxuH79UpYZcMgEzAiQNSOvnr4Ilj18MopsgiAZHGdyA1uMRL3Z2mSCTHToOKq1cSpvBbUYJ4HdBVOkOgnhz74J1Ud5VMBrwOhgT5hMIa7QT2XSOqj4LRzCNRuXodKQHti6+S6aODw5nmMw9WjzXT6TVxi2rljmvG9rmuHe0z9F06li4PHu7ipyi8R+F5I5oW26DvvKxQYD95QpeheZVuxoXsICPKvC1SZV4WoCpUt2neFGbNnJXCxaliAp+5M5LFbyLEAmbQWrSM4MFAG0qhEhpI6ItjlTsgLXCqpYN5Herib3QptwRo4R36Le1riYRy9uGkdprXeGqpPwyk8S2WnzCey4iFheupOD6b3McNzmmD/jomdmN215Db6kGv3C5pDK4f8AUaN/fB7ki0KFSke07M1U73EC45WGEhr/AG6JiuzVai0VKbvbUd7alPUx/U0fMeiWLzaF9PQGVb2Wxq5tBLKoe0/FScew4dD913VMl7glnijTVofY3A1e2AHT/WwaOn+YanruS0fK6JQxF1TUMMniUltEa8hHjr+S6A3D/dHZbmmXTOUz2DG/KeY5HUcUk3FCOyZMEjvg7/OVUTdqNR5dvJMCNTOijyq86nDe/wBFCxknmmTynSIGYfuI/NbUbqN/7/JWA8uIzFxIho7WgbEARHqqlWlBhAWzUadZ9PzUNV+uo07gPkqpaQt2vKAw8gdFs0aLyk3VeuCAxO2GUC+3puGvZg97dCPRJQC6BsG4G3cOVV3yaUU4rPsqo1BIXlG8qMOpThknSFSusJDtVCg6njxG+fmrlvtADvK9ZgjFBc4GOHyRoxani7Oat0bxruISwMAdvkrY0KjNzktGbQQV4QlVl5VHVWWYw8b2lGgYIWIF/v7oViNA03+x+FPE+2yRyrsIH+qUv32zmGtBy4mNP6faf2FdDNcLPeO9aaZcnGLuwozFG6NX/wATm/3BQMwmv90HxAb9V2is1jvjY0j+poPzCH1sNsvvUaA/7GA+gS4nzcoq2Vy34qLj+GHfJCLy3aT2mOY7qC35rsNbC8P/AOW0fhdUb/aQqlfDbSIZUrs7nB48qocjjR/JHIGVKlIgzmbz/NMlHaXI1rgWtcNzge0P3yTPV2btnb3OPXIxjvNkfJKm02E4dSpvyV3+2A7Lc7XyeTgGyPMI40TKGfCdrre//wCHuQ0VHQAfu1DuEf18tZ5HgkDGA1lV4gEhxbubplJHKUDpOzENAkuIA1jUmBu6pkxXC5cT7TtDeDBaTAktdpAnnKcFAqoB3wrNC0zSKbXOIGsNzadwCr12Fm+B4g/IlTYXidShmNIt7USCMw0mDHAiT5pkgrUyBPLpx+nFRXBkzI1g8Tv/AFnyXlxUJDiTJc6XHm4kkn5rHF2WM24hoaZmI+LlEiEgjdSK2FOPmtmZvLhyWr3EcUw2e2IK1dVHJRF08ypadGd4PmB66/JINWNJ0H+O9O2z99Rth7vUD6b5zOc9sZiY1jeGwBCVIaBEN8XOd8iB6J6tsZZWs6fvNCnXaw+zz5slQFoEBpI1dlLdJRTlH6VMkBzHBwPEGQtjWI+IeiTWB1E+0s6j8p1NGszI8cYBHYf6FM1liNd9D29WzqtYBOcN7DuoLiNOu5TpUq/SrtPBY52Y6QhNLGqT9Mrhz7M/IyiNpkI7Dge76jeEj03q0nQqYbOhn0RBubisY0EoGgurSO4NUjLYxBCKPt+MhaG26oAR7gP2FiK+69/mViNDa6/GXndA8FA/Enn75Qf3lU8XqV3M/wCHcA8GSCB2hyGYESt3MOPuyd5PmojdLnVbaK8puLXuhw3h1NoPyUL9qLk//YB3MZ9Qls+LpPvSH3m1FtTMGqCRvDQX+EtET4rntxjdxUaWvquLTvENEjrACGylacxMW0e1NSucrC5lPlMF3V0fJLbisJW1Gi5xytEnf5KVSJsNB9tTgwS9oB6kxp1TjUw2mZLy93PM8xPc3KPRLGzrZrsMTlDneTTHrCPXTXuJlzvAloHkg3vudLgweDfyCoX2Et3hpHgQFJ7kOLj/AKiT81gtwPhL/B7voUAEuLVw0LpHfKjc5x4orfUz1J/qG/xiUNJ11HhuPhzTD21oOcTvMAnT8vFa+7OJJjSSNd2hjerVrcZA4xqWwPEg/T1VZlWf3ukoDenQ6hWadsOZ8NPUqsx/crFOqP5vIfVASPtgP1P5QmLYi8aHvtXgup3LS0gAuIqNBNNzGjXNOmnMckAIB+7PeZKy3BDxByn+YASNNYiDMckB0WwZQs6We5qMqVQ0S2Q9uYmAxrdzzP3ndjQkCpGjRe7dW1O1FXWvWfLWte0ASN+g0awbtN8eXCBQLnOZTdIa6Gzve46T5QjJpHRod2WjKMsuJ5k5dNTO8qTizd3das5zxUawucXZWtZSbzMOdDWjoFb2WuKntsj3l0cxBgg9By38UErNc3tscQW8QRPmJDfNHdiaJJfWdLi4ak6nUwJJ14FI/pvDuq0dcQYhaBwnTRSPAhSpFUDncSpW3GQQoWOzbtIUhpiNdSgPPe3LFrpy9ViAEletXixbOYB26+Gl4pOK8WJVcYVGF6sSU8Vix3r1YgLuzP8AGH4T82ordfe71ixAUmKO7WLEwoqOv9VixINj8Lu76qIblixMPArNusWID1ykpcO8LFiAPM/+S3x/tcvb/wDhtWLFNVGXv8LwRvYv+APwt+qxYp+GKv8AiCIDcvViRo6PFYNyxYkaFYsWJk//2Q=="
+      onerror="this.src='https://via.placeholder.com/800x1000/111/fff?text=AWAD'">
+      <div class="info">
+        <h3>Urban Jacket</h3>
+        <div class="price">$70</div>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<section class="reveal">
+  <h2>COMMUNITY</h2>
+  <p style="text-align:center;color:#aaa">
+    #AWAD #WearTheAttitude #LuxuryStreetwear #AWADBrand #StreetwearCulture
+  </p>
+</section>
+
+<div class="modal" id="modal">
+  <div class="modal-content">
+    <h3 id="mName"></h3>
+    <p id="mPrice"></p>
+    <div class="sizes">
+      <span class="active">M</span><span>S</span><span>L</span><span>XL</span>
+    </div>
+    <button onclick="addProduct()">ADD TO CART</button>
+  </div>
+</div>
+
+<div class="cart" id="cart">
+  <div class="cart-close" onclick="toggleCart()">❮</div>
+  <h3>Your Cart</h3>
+  <div id="cartItems"></div>
+  <div class="total">Total: $<span id="total">0</span></div>
+  <button style="width:100%;margin-top:15px" onclick="checkout()">CHECKOUT</button>
+</div>
+
+<footer>© 2026 AWAD — Luxury Streetwear</footer>
+
+<script>
+/* Scroll Reveal */
+const reveals=document.querySelectorAll(".reveal");
+window.addEventListener("scroll",()=>{
+  reveals.forEach(el=>{
+    if(el.getBoundingClientRect().top < window.innerHeight-100)
+      el.classList.add("active");
+  });
+});
+
+/* CART */
+class Cart{
+  constructor(){
+    this.items=JSON.parse(localStorage.getItem("awad-cart"))||[];
+    this.render();
+  }
+  add(p){this.items.push(p);this.save();}
+  save(){
+    localStorage.setItem("awad-cart",JSON.stringify(this.items));
+    this.render();
+  }
+  render(){
+    const box=document.getElementById("cartItems");
+    box.innerHTML="";
+    let total=0;
+    this.items.forEach((i,idx)=>{
+      total+=i.price;
+      box.innerHTML+=`
+        <div class="cart-item">
+          ${i.name} (${i.size})
+          <span onclick="cart.items.splice(${idx},1);cart.save()">✖</span>
+        </div>`;
+    });
+    document.getElementById("total").innerText=total;
+    document.getElementById("count").innerText=this.items.length;
+  }
+}
+const cart=new Cart();
+
+/* MODAL */
+let current={};
+function openModal(name,price){
+  current={name,price,size:"M"};
+  document.getElementById("mName").innerText=name;
+  document.getElementById("mPrice").innerText="$"+price;
+  document.getElementById("modal").style.display="flex";
+}
+document.querySelectorAll(".sizes span").forEach(s=>{
+  s.onclick=()=>{
+    document.querySelectorAll(".sizes span").forEach(x=>x.classList.remove("active"));
+    s.classList.add("active");
+    current.size=s.innerText;
+  }
+});
+function addProduct(){
+  cart.add(current);
+  document.getElementById("modal").style.display="none";
+}
+function toggleCart(){
+  document.getElementById("cart").classList.toggle("open");
+}
+function checkout(){
+  alert("Payment Gateway Ready ✔");
+}
+window.onclick=e=>{
+  if(e.target.id==="modal")e.target.style.display="none";
+}
+</script>
+
+</body>
+</html>
